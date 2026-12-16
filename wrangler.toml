@@ -1,0 +1,14 @@
+name = "teddy-chat"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+# Comma-separated list of sites allowed to call Teddy, e.g. "https://yourname.github.io,http://localhost:8000"
+ALLOWED_ORIGINS = "*"
+# The email Teddy gives visitors who want to get in touch
+CONTACT_EMAIL = ""
+# Claude model; a small fast one keeps replies quick and costs tiny
+MODEL = "claude-haiku-5-5"
+
+# The API key is a secret, never put it in this file:
+#   npx wrangler secret put ANTHROPIC_API_KEY
