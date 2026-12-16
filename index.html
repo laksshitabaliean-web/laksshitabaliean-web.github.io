@@ -32,6 +32,9 @@ p{margin:0 0 1em;max-width:66ch}a{color:inherit}b,strong{font-weight:600}
 .btn.gold:hover{box-shadow:inset 0 0 0 1px rgba(255,228,160,.9),0 0 30px rgba(242,181,58,.75)}
 :focus-visible{outline:3px solid var(--au);outline-offset:3px}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}.tags li{font-size:14px;padding:3px 11px;border-radius:999px;background:rgba(169,205,190,.06);border:1px solid rgba(169,205,190,.28)}
+::selection{background:#F2B53A;color:#1d1403}
+html{scrollbar-color:#2a3b5f #0B1325}
+kbd{font:600 12px/1 "Source Serif 4",Georgia,serif;padding:4px 7px;border-radius:7px;border:1px solid rgba(169,205,190,.35);color:var(--mute);background:rgba(3,6,14,.4)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -44,6 +47,10 @@ p{margin:0 0 1em;max-width:66ch}a{color:inherit}b,strong{font-weight:600}
 .nav ul a{display:block;padding:10px 12px;text-decoration:none;border-radius:8px}
 .nav ul a:hover{background:rgba(169,205,190,.08);box-shadow:inset 0 -2px 0 var(--au)}
 .nav .btn{min-height:40px;padding:0 16px;font-size:15px}
+.navr{display:flex;gap:8px;align-items:center}
+.btn.ask{border:1px solid rgba(169,205,190,.35);color:var(--ink)}
+.btn.ask:hover{border-color:#F2B53A}
+.btn.ask kbd{padding:3px 6px}
 .prog{position:absolute;left:0;bottom:-1px;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:#F2B53A;box-shadow:0 0 10px rgba(242,181,58,.9);pointer-events:none}
 @media(max-width:600px){.nav ul a{padding:10px 7px}.nav .btn{display:none}}
 </style>
@@ -55,7 +62,10 @@ p{margin:0 0 1em;max-width:66ch}a{color:inherit}b,strong{font-weight:600}
       <li><a href="#skills">Skills</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
-    <a class="btn gold" href="#contact">Email me</a>
+    <div class="navr">
+      <button class="btn ask" type="button" data-teddy>Ask Teddy <kbd class="kk">⌘K</kbd></button>
+      <a class="btn gold" href="#contact">Email me</a>
+    </div>
   </div>
   <div class="prog" id="prog"></div>
 </nav>
@@ -78,6 +88,10 @@ radial-gradient(circle at 8% 22%,#f6c55a 0 1.4px,transparent 2.6px),radial-gradi
 @keyframes glint{0%,64%,100%{opacity:0;transform:translate(-50%,-50%) scale(.2) rotate(0)}78%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(45deg)}90%{opacity:0;transform:translate(-50%,-50%) scale(.4) rotate(90deg)}}
 .lede{font-size:clamp(20px,2vw,25px);line-height:1.4;margin-bottom:16px;color:var(--ink)}
 .sub{color:var(--mute);max-width:52ch}
+.pill{display:inline-flex;align-items:center;gap:10px;margin:0 0 20px;padding:6px 14px 6px 12px;border-radius:999px;border:1px solid rgba(169,205,190,.3);background:rgba(169,205,190,.06);font-size:14px;font-weight:600}
+.pill i{position:relative;width:8px;height:8px;border-radius:50%;background:#7fd6b0;box-shadow:0 0 8px #7fd6b0}
+.pill i::after{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid #7fd6b0;animation:ping 2.4s ease-out infinite}
+@keyframes ping{to{transform:scale(3.2);opacity:0}}
 .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));margin:0;padding:0;list-style:none}
 .facts li{padding:16px 16px 0 0}.facts small{display:block;font-size:14px;font-weight:600}.facts strong{color:var(--ink)}
@@ -116,12 +130,13 @@ radial-gradient(circle at 8% 22%,#f6c55a 0 1.4px,transparent 2.6px),radial-gradi
   <div class="wrap">
     <div class="top">
       <div>
-        <h1 class="name"><span>Laksshita</span><span>Baliean<em aria-hidden="true"></em></span></h1>
+        <p class="pill"><i aria-hidden="true"></i>Open to internships and placements</p>
+        <h1 class="name" aria-label="Laksshita Baliean"><span aria-hidden="true">Laksshita</span><span aria-hidden="true">Baliean<em></em></span></h1>
         <p class="lede">Computer Science student at the University of Dundee. I build AI that listens, games that light up and tools that read between the lines.</p>
         <p class="sub">Right now that means Teddy, a voice assistant that lives on my Mac and runs on the Claude API, and NewsLense, a Python tool that measures how differently news outlets report the same story.</p>
         <div class="cta">
           <a class="btn solid" href="#work">See my projects</a>
-          <a class="btn" href="#contact">Get in touch</a>
+          <button class="btn ask" type="button" data-teddy>Ask Teddy about me</button>
         </div>
       </div>
       <div class="game" id="game">
@@ -189,7 +204,7 @@ button.art{cursor:pointer}
 
     <article class="feat" id="teddy">
       <div class="artw">
-        <button class="art" id="tart" type="button" aria-label="Talk to Teddy">
+        <button class="art" id="tart" type="button" aria-label="Chat with Teddy">
           <svg id="tsvg" viewBox="0 0 640 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
             <defs>
               <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16233f"/><stop offset="1" stop-color="#22345a"/></linearGradient>
@@ -214,7 +229,7 @@ button.art{cursor:pointer}
             <g transform="translate(96 330)"><rect width="230" height="54" rx="27" fill="#fff"/><text id="say" x="115" y="34" text-anchor="middle" font-family="Source Serif 4,Georgia,serif" font-size="19" font-weight="600" fill="#0B1325">"Hey Teddy…"</text></g>
           </svg>
         </button>
-        <p class="cap">Click Teddy to start a conversation. The eyes follow your cursor.</p>
+        <p class="cap">Click Teddy to chat with the web version. The eyes follow your cursor.</p>
       </div>
       <div>
         <h3>Teddy, an always-on AI voice assistant</h3>
@@ -224,6 +239,7 @@ button.art{cursor:pointer}
           <li><b>Brain:</b> the Claude API, with every reply spoken rather than printed.</li>
           <li><b>Kitchen mode:</b> tracks my ingredients, suggests a recipe at 7 p.m. every day, then deducts whatever I cooked with.</li>
           <li><b>Next:</b> testing a local model so Teddy relies less on cloud APIs.</li>
+          <li><b>On this site:</b> the chat in the corner is a cut-down web Teddy. It answers questions about my work and uses tool calls to scroll the page, highlight skills and start the game for you.</li>
         </ul>
         <ul class="tags"><li>LLM integration</li><li>Voice interface</li><li>Wake word</li><li>Automation</li></ul>
       </div>
@@ -441,6 +457,84 @@ button.art{cursor:pointer}
 </section>
 <footer class="foot"><div class="wrap"><a href="#top">Back to top</a></div></footer>
 
+<style>
+/* ---------- web Teddy: the chat ---------- */
+.tface{display:block;overflow:visible}
+.tface .mouth{display:none}
+.tface.talking .smile{display:none}
+.tface.talking .mouth{display:block;transform-box:fill-box;transform-origin:center;animation:talk .2s ease-in-out infinite alternate}
+@keyframes talk{from{transform:scaleY(.3)}to{transform:scaleY(1)}}
+.tlaunch{position:fixed;right:max(20px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;gap:12px;padding:6px 16px 6px 6px;border-radius:999px;border:1px solid rgba(242,181,58,.55);background:rgba(11,19,37,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:var(--ink);font:600 15px "Source Serif 4",Georgia,serif;cursor:pointer;box-shadow:0 0 22px rgba(242,181,58,.25),0 18px 40px -12px rgba(0,0,0,.75);transition:transform .2s,opacity .2s,box-shadow .3s}
+.tlaunch:hover{transform:translateY(-2px);box-shadow:0 0 34px rgba(242,181,58,.5),0 18px 40px -12px rgba(0,0,0,.75)}
+.tlaunch.hide{opacity:0;transform:scale(.85);pointer-events:none}
+.tlaunch .tface{width:44px;height:44px}
+.tlaunch span{display:grid;text-align:left;line-height:1.2}
+.tlaunch small{font-weight:400;font-size:12.5px;color:var(--mute)}
+.tchat{position:fixed;right:max(20px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));z-index:61;width:min(410px,calc(100vw - 40px));height:min(640px,calc(100dvh - 104px));display:flex;flex-direction:column;border-radius:26px;overflow:hidden;
+  background:linear-gradient(rgba(12,20,40,.9),rgba(7,12,25,.96)),#0B1325 url(tex.jpg);background-size:auto,512px;border:1px solid rgba(169,205,190,.22);
+  box-shadow:0 40px 90px -20px rgba(0,0,0,.9),0 0 46px rgba(242,181,58,.13);transform-origin:100% 100%;opacity:0;transform:translateY(14px) scale(.96);transition:opacity .22s ease,transform .22s ease}
+.tchat.in{opacity:1;transform:none}
+.tchat[hidden],.tc-trace[hidden]{display:none}
+.tchat::before{content:"";position:absolute;left:28px;right:28px;top:0;height:1px;background:linear-gradient(90deg,transparent,#F2B53A,transparent);box-shadow:0 0 12px #F2B53A}
+.tc-head{display:flex;align-items:center;gap:12px;padding:14px 12px 12px 14px;border-bottom:1px solid var(--line)}
+.tc-head .tface{width:48px;height:48px;flex:none}
+.tc-who{flex:1}
+.tc-who b{display:block;font:400 23px/1 "DM Serif Display",Georgia,serif;color:var(--cel)}
+.tc-who small{display:flex;align-items:center;gap:7px;margin-top:4px;color:var(--mute);font-size:13px}
+.tc-who small::before{content:"";width:7px;height:7px;border-radius:50%;background:#7fd6b0;box-shadow:0 0 8px #7fd6b0}
+.tc-btn{min-height:34px;padding:0 12px;border-radius:999px;border:1px solid rgba(169,205,190,.3);background:none;color:var(--mute);font:13px "Source Serif 4",Georgia,serif;cursor:pointer}
+.tc-btn:hover{color:var(--ink);border-color:rgba(242,181,58,.7)}
+.tc-btn[aria-pressed=true]{color:#1d1403;background:#F2B53A;border-color:transparent}
+.tc-x{width:34px;padding:0;font-size:20px;line-height:1}
+.tc-log{flex:1;overflow-y:auto;padding:18px 14px 10px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
+.tc-m{max-width:88%;font-size:15.5px;line-height:1.55;overflow-wrap:anywhere}
+.tc-m.me{align-self:flex-end;background:var(--cel);color:#0B1325;padding:9px 14px;border-radius:18px 18px 5px 18px}
+.tc-m.bot{align-self:flex-start;background:rgba(169,205,190,.07);border:1px solid rgba(169,205,190,.15);padding:10px 14px;border-radius:5px 18px 18px 18px}
+.tc-m.bot b{color:#f6c55a;font-weight:600}
+.tc-rc{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;font-size:13px;color:#f6c55a;padding:4px 12px 4px 10px;border-radius:999px;border:1px solid rgba(242,181,58,.4);background:rgba(242,181,58,.07);animation:pop .25s ease-out}
+.tc-rc::before{content:"";width:6px;height:6px;border-radius:50%;background:#F2B53A;box-shadow:0 0 8px #F2B53A}
+@keyframes pop{from{opacity:0;transform:scale(.9)}}
+.caret{display:inline-block;width:.45em;height:1.05em;margin-left:2px;vertical-align:-.17em;background:#F2B53A;box-shadow:0 0 8px rgba(242,181,58,.8);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.think{display:inline-flex;gap:5px;padding:5px 0}
+.think i{width:7px;height:7px;border-radius:50%;background:var(--cel);animation:bob 1s ease-in-out infinite}
+.think i:nth-child(2){animation-delay:.15s}.think i:nth-child(3){animation-delay:.3s}
+@keyframes bob{0%,60%,100%{transform:none;opacity:.4}30%{transform:translateY(-5px);opacity:1}}
+.tc-trace{max-height:170px;overflow:auto;margin:0 12px 8px;padding:10px 12px;border-radius:14px;background:rgba(3,6,14,.75);border:1px solid rgba(242,181,58,.25);font:12px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#a3b8b0}
+.tc-trace div{white-space:pre-wrap;overflow-wrap:anywhere}
+.tc-trace .k{color:#f6c55a}.tc-trace .t{color:#7fd6b0}.tc-trace .e{color:#ff9b8a}
+.tc-chips{display:flex;gap:6px;overflow-x:auto;padding:2px 12px 10px;scrollbar-width:none}
+.tc-chips::-webkit-scrollbar{display:none}
+.tc-chips button{flex:none;min-height:34px;padding:0 12px;border-radius:999px;border:1px solid rgba(169,205,190,.3);background:rgba(169,205,190,.06);color:var(--ink);font:14px "Source Serif 4",Georgia,serif;cursor:pointer;white-space:nowrap}
+.tc-chips button:hover{border-color:#F2B53A}
+.tc-form{display:flex;gap:8px;padding:10px 12px 12px;border-top:1px solid var(--line)}
+.tc-form input{flex:1;min-height:46px;padding:0 16px;border-radius:999px;border:1px solid rgba(169,205,190,.3);background:rgba(3,6,14,.55);color:var(--ink);font:16px "Source Serif 4",Georgia,serif}
+.tc-form input::placeholder{color:#7d918a}
+.tc-form input:focus{outline:none;border-color:#F2B53A;box-shadow:0 0 0 3px rgba(242,181,58,.2)}
+.tc-form button{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:#F2B53A;color:#1d1403;cursor:pointer;display:grid;place-items:center;box-shadow:0 0 16px rgba(242,181,58,.45)}
+.tc-form button:disabled{opacity:.45;cursor:default}
+@media(max-width:640px){.tchat{inset:0;width:100%;height:100dvh;border-radius:0;border:0}.tlaunch small{display:none}}
+</style>
+<button class="tlaunch" id="tlaunch" type="button" aria-expanded="false" aria-controls="tchat">
+  <svg class="tface" viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="18" fill="url(#wid)"/><circle cx="32" cy="32" r="20" fill="#0B1325"/><g class="e2"><ellipse cx="25.5" cy="29" rx="3.2" ry="4.4" fill="#fff"/><ellipse cx="38.5" cy="29" rx="3.2" ry="4.4" fill="#fff"/></g><path class="smile" d="M25 38.5 q7 6 14 0" stroke="#F2B53A" stroke-width="2.6" fill="none" stroke-linecap="round"/><ellipse class="mouth" cx="32" cy="40" rx="5" ry="3.4" fill="#F2B53A"/></svg>
+  <span>Ask Teddy<small>about my work</small></span>
+</button>
+<section class="tchat" id="tchat" role="dialog" aria-label="Chat with Teddy" hidden>
+  <header class="tc-head">
+    <svg class="tface" viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="18" fill="url(#wid)"/><circle cx="32" cy="32" r="20" fill="#0B1325"/><g class="e2"><ellipse cx="25.5" cy="29" rx="3.2" ry="4.4" fill="#fff"/><ellipse cx="38.5" cy="29" rx="3.2" ry="4.4" fill="#fff"/></g><path class="smile" d="M25 38.5 q7 6 14 0" stroke="#F2B53A" stroke-width="2.6" fill="none" stroke-linecap="round"/><ellipse class="mouth" cx="32" cy="40" rx="5" ry="3.4" fill="#F2B53A"/></svg>
+    <div class="tc-who"><b>Teddy</b><small id="tc-mode">Ask me about Lak's work</small></div>
+    <button class="tc-btn" id="tc-dbg" type="button" aria-pressed="false" aria-controls="tc-trace">How I work</button>
+    <button class="tc-btn tc-x" id="tc-close" type="button" aria-label="Close chat">×</button>
+  </header>
+  <div class="tc-log" id="tc-log" aria-live="polite"></div>
+  <div class="tc-trace" id="tc-trace" hidden></div>
+  <div class="tc-chips" id="tc-chips"></div>
+  <form class="tc-form" id="tc-form" autocomplete="off">
+    <input id="tc-in" maxlength="500" placeholder="Ask about projects, skills or experience" aria-label="Message Teddy">
+    <button id="tc-send" type="submit" aria-label="Send"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </form>
+</section>
+
 <script>
 {
   const $=id=>document.getElementById(id);
@@ -545,13 +639,23 @@ button.art{cursor:pointer}
 
   /* ---------- Teddy: eyes follow the cursor, click to talk ---------- */
   const tsvg=$('tsvg'),eyes=$('eyes'),say=$('say'),tart=$('tart');
-  const lines=['"Hey Teddy…"','"Hi Lak, what\'s up?"','"Opening Spotify."','"Recipe ready for 7."','"Pasta tonight?"','"Done. Anything else?"'];
-  let li=0,raf=0,px=0,py=0;
-  const look=()=>{raf=0;const m=tsvg.getScreenCTM();if(!m)return;const pt=tsvg.createSVGPoint();pt.x=px;pt.y=py;const p=pt.matrixTransform(m.inverse());
-    const dx=p.x-500,dy=p.y-262,d=Math.hypot(dx,dy)||1,r=Math.min(7,d/25);eyes.setAttribute('transform','translate('+(dx/d*r).toFixed(1)+' '+(dy/d*r).toFixed(1)+')')};
+  const faces=[...document.querySelectorAll('.tface')];
+  let raf=0,px=0,py=0;
+  const look=()=>{raf=0;const m=tsvg.getScreenCTM();if(m){const pt=tsvg.createSVGPoint();pt.x=px;pt.y=py;const p=pt.matrixTransform(m.inverse());
+    const dx=p.x-500,dy=p.y-262,d=Math.hypot(dx,dy)||1,r=Math.min(7,d/25);eyes.setAttribute('transform','translate('+(dx/d*r).toFixed(1)+' '+(dy/d*r).toFixed(1)+')')}
+    faces.forEach(f=>{const b=f.getBoundingClientRect();if(!b.width)return;const dx=px-(b.left+b.width/2),dy=py-(b.top+b.height/2),d=Math.hypot(dx,dy)||1,r=Math.min(2.6,d/50);
+      f.querySelector('.e2').setAttribute('transform','translate('+(dx/d*r).toFixed(2)+' '+(dy/d*r).toFixed(2)+')')})};
   addEventListener('pointermove',e=>{px=e.clientX;py=e.clientY;if(!raf)raf=requestAnimationFrame(look)},{passive:true});
-  tart.addEventListener('click',()=>{li=(li+1)%lines.length;say.textContent=lines[li];
-    [...eyes.children].forEach(el=>el.setAttribute('ry','1.5'));setTimeout(()=>[...eyes.children].forEach(el=>el.setAttribute('ry','11')),140)});
+  const blink=()=>{const all=[...eyes.children,...document.querySelectorAll('.e2 ellipse')];all.forEach(el=>{el.dataset.ry=el.dataset.ry||el.getAttribute('ry');el.setAttribute('ry',el.dataset.ry/7)});
+    setTimeout(()=>all.forEach(el=>el.setAttribute('ry',el.dataset.ry)),130)};
+  if(!reduce)setInterval(()=>{if(Math.random()<.6)blink()},3200);
+
+  /* ---------- the name decodes itself once on load ---------- */
+  if(!reduce){const G='ABCDEFGHIJKLMNOPQRSTUVWXYZ#%&*+=/<>';
+    document.querySelectorAll('.name span').forEach((sp,si)=>{const tn=sp.firstChild;if(!tn||tn.nodeType!==3)return;const fin=tn.nodeValue,t0=performance.now()+120+si*220;
+      const step=t=>{const p=Math.max(0,Math.min(1,(t-t0)/850)),n=Math.floor(p*fin.length);
+        tn.nodeValue=fin.slice(0,n)+[...fin.slice(n)].map(()=>G[Math.random()*G.length|0]).join('');if(p<1)requestAnimationFrame(step);else tn.nodeValue=fin};
+      requestAnimationFrame(step)})}
 
   /* ---------- skill finder ---------- */
   const W={teddy:['Teddy','#teddy'],news:['NewsLense','#newslense'],sound:['Sound Memory','#sound'],cafe:['Cafe simulation game','#cafe'],events:['Event management system','#events'],todo:['Command-line task manager','#todo'],utils:['Python and Pico utilities','#utils'],nara:['Nara Solicitors','#nara'],digital:['Digital Leader','#digital'],mentor:['Maths Club Mentor','#mentor'],gkn:['GKN Aerospace','#gkn']};
@@ -575,6 +679,149 @@ button.art{cursor:pointer}
     try{await navigator.clipboard.writeText(EMAIL);copy.textContent='Copied'}
     catch(e){const r=document.createRange();r.selectNodeContents($('addr'));const s=getSelection();s.removeAllRanges();s.addRange(r);copy.textContent='Selected, press Ctrl+C'}
     setTimeout(()=>copy.textContent='Copy email',2200)});
+
+  /* =====================================================================
+     WEB TEDDY
+     Live mode: messages go to a small Cloudflare Worker (teddy/worker.js)
+     that holds the API key and streams Claude's reply back as NDJSON,
+     including tool calls that move this page.
+     Offline mode: if TEDDY_API is empty or unreachable, a keyword brain
+     below answers from the same facts, so the chat always works.
+     ===================================================================== */
+  const TEDDY_API=''; // paste your Worker URL here, e.g. 'https://teddy-chat.yourname.workers.dev/chat'
+
+  const launch=$('tlaunch'),chat=$('tchat'),log=$('tc-log'),form=$('tc-form'),inp=$('tc-in'),sendBtn=$('tc-send'),
+        chipsEl=$('tc-chips'),trace=$('tc-trace'),dbg=$('tc-dbg');
+  const MAILB='**'+EMAIL+'**';
+  const isMac=/Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent);
+  document.querySelectorAll('.kk').forEach(k=>k.textContent=isMac?'⌘K':'Ctrl K');
+  const hist=[];let sending=false,greeted=false,live=!!TEDDY_API;
+
+  const SECTIONS={top:['the top','#top'],work:["Things I've built",'#work'],experience:['Experience','#experience'],skills:['Skills and education','#skills'],contact:['Contact','#contact']};
+  Object.values(W).forEach(([t,h])=>SECTIONS[h.slice(1)]=[t,h]);
+
+  const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const fmt=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');
+  const down=()=>{log.scrollTop=log.scrollHeight};
+  const tr=(k,msg)=>{const d=document.createElement('div');d.innerHTML='<span class="'+(k==='tool'?'t':k==='err'?'e':'k')+'">'+k.padEnd(5)+'</span> '+esc(msg);trace.append(d);trace.scrollTop=trace.scrollHeight};
+  const talk=on=>faces.forEach(f=>f.classList.toggle('talking',on));
+
+  const addMe=t=>{const d=document.createElement('div');d.className='tc-m me';d.textContent=t;log.append(d);down()};
+  const addBot=()=>{const d=document.createElement('div');d.className='tc-m bot';d.innerHTML='<span class="think" aria-label="Teddy is thinking"><i></i><i></i><i></i></span>';log.append(d);down();
+    return{set:s=>{d.innerHTML=fmt(s)+'<i class="caret" aria-hidden="true"></i>';down()},done:()=>{const c=d.querySelector('.caret,.think');c&&c.remove()}}};
+  const receipt=t=>{const d=document.createElement('div');d.className='tc-rc';d.textContent=t;log.append(d);down()};
+
+  const CH1=["What has Lak built with AI?","Show me Lak's Python work","Is Lak open to internships?","Let's play the memory game"];
+  const CH2=["Tell me about NewsLense","What did Lak do at GKN?","Lak's experience","How do I contact Lak?"];
+  const setChips=list=>{chipsEl.textContent='';list.forEach(q=>{const b=document.createElement('button');b.type='button';b.textContent=q;b.onclick=()=>send(q);chipsEl.append(b)})};
+
+  /* ---------- page actions Teddy can take (the "tools") ---------- */
+  const jump=h=>{const el=document.querySelector(h);if(!el)return;const big=el.tagName==='SECTION'||el.tagName==='HEADER';
+    el.scrollIntoView({behavior:reduce?'auto':'smooth',block:big?'start':'center'});if(!big){el.classList.remove('hl');void el.offsetWidth;el.classList.add('hl')}};
+  const act=(name,a={})=>{let label;
+    if(name==='go_to_section'&&SECTIONS[a.id]){label='Jumped to '+SECTIONS[a.id][0];jump(SECTIONS[a.id][1])}
+    else if(name==='show_skill'&&MAP[a.skill]){label='Showing where Lak used '+a.skill;jump('#skills');setTimeout(()=>pick(a.skill),350)}
+    else if(name==='start_game'){label='Started Sound Memory';goGame(true)}
+    else if(name==='open_contact'){label='Opened the contact section';jump('#contact')}
+    else{tr('err','ignored unknown tool '+name);return}
+    receipt(label);tr('tool',name+'('+JSON.stringify(a)+')');
+    if(innerWidth<=640)setTimeout(closeChat,1200)};
+
+  /* ---------- offline brain: same facts, keyword matching ---------- */
+  const skillNames=Object.keys(MAP).sort((a,b)=>b.length-a.length);
+  const findSkill=q=>skillNames.find(s=>new RegExp('(^|[^a-z])'+s.toLowerCase().replace(/[.*+?^${}()|[\]\\#]/g,'\\$&')+'(?![a-z+#])').test(q));
+  const R=(text,...acts)=>({text,acts});
+  const brain=raw=>{const q=' '+raw.toLowerCase()+' ';
+    if(/\b(play|memory game|simon)\b/.test(q))return R("Starting Sound Memory for you. Watch the pattern, then repeat it with the pads or keys 1 to 4. Every round adds a step.",'start_game');
+    if(/\b(hire|hiring|contact|email|reach|touch|intern|internship|internships|placement|placements|available|availability|open to|cv|resume|job)\b/.test(q))
+      return R("Lak is looking for **internships and placements** to ship real software, ideally with some AI in the mix. The quickest route is email: "+MAILB+". I've opened the contact section.",'open_contact');
+    if(/\b(dinner|recipe|pasta|cook|cooking|hungry|food|kitchen)\b/.test(q))return R("On Lak's Mac I'd check the ingredient list and suggest a recipe at 7 p.m., then deduct what got used. That's **kitchen mode**. On this site I stick to portfolio questions, sadly.",'go_to_section',{id:'teddy'});
+    if(/\b(teddy|you|yourself|voice|assistant|wake word|claude)\b/.test(q))
+      return R("I'm the web cousin of **Teddy**, Lak's always-on voice assistant for macOS. The real Teddy starts with the Mac, listens for a wake word, opens apps, runs tasks and answers out loud, all powered by the Claude API. Next on Lak's list is testing a local model so Teddy relies less on the cloud.",'go_to_section',{id:'teddy'});
+    if(/(newslens|\bnews\b|framing|scrap|\bnlp\b|\bbias|\bmedia\b|outlet)/.test(q))
+      return R("**NewsLense** scrapes coverage of a single story from several outlets and lines it up side by side, comparing word choice, framing and tone. The pipeline already collects real articles, and an early finding was one outlet leaning on \"activists\" while another said \"protesters\" far more often. It's built in public, broken bits included.",'go_to_section',{id:'newslense'});
+    if(/(sound memory|\bpico\b|embedded|firebase|\biot\b|hardware|raspberry|\bgame\b)/.test(q))
+      return R("**Sound Memory** is a team hardware game on a Raspberry Pi Pico: four LEDs, four buttons and a speaker. Lak owned the web side, building the dashboard and the Firebase connection that takes the game online, and wrote the follow-up IoT report on networking, security and ethics. Say \"let's play\" and I'll start the browser version.",'go_to_section',{id:'sound'});
+    if(/(gkn|aerospace|\bcad\b|mars|space|3d print)/.test(q))
+      return R("At **GKN Aerospace**, Lak did an engineering placement, using CAD modelling and 3D printing to help design a compact multipurpose tool for spacecraft and Mars missions.",'go_to_section',{id:'gkn'});
+    if(/(nara|marketing|solicitor|law firm|social media|reels|video|sales)/.test(q))
+      return R("Lak is the **Sales and Marketing Executive at Nara Solicitors** (2026 to now): the firm's in-house content creator and the face of its social media, planning, filming and editing short-form video like Instagram Reels, and supporting sales from first enquiry to booked consultation.",'go_to_section',{id:'nara'});
+    if(/(prefect|digital leader|mentor|assembl|cotham)/.test(q))
+      return R("At Cotham School (2024 to 2026), Lak was a **Digital Leader**, giving assemblies on online safety, cybersecurity and responsible tech, and a **Senior Prefect and Maths Club Mentor**.",'go_to_section',{id:'digital'});
+    if(/(experience|worked|employ|career|roles?\b)/.test(q))
+      return R("In short: **Sales and Marketing Executive** at Nara Solicitors (now), **Digital Leader** and **Senior Prefect** at Cotham School, and an **engineering placement** at GKN Aerospace. The common thread is explaining technical things clearly and working to a brief.",'go_to_section',{id:'experience'});
+    if(/(where.*(based|live|from)|location|located)/.test(q))return R("Lak is based in **Dundee, UK**.");
+    if(/(study|studying|\buni\b|university|dundee|degree|a ?levels?|gcse|education|grades|qualification)/.test(q))
+      return R("Lak is studying a **BSc in Computer Science at the University of Dundee** (2026 to 2030), with A Levels in Mathematics, Physics and Computer Science from Cotham School.",'go_to_section',{id:'skills'});
+    const sk=findSkill(q);
+    if(sk){const where=MAP[sk].map(id=>W[id][0]);return R("You'll find **"+sk+"** in "+(where.length>1?where.slice(0,-1).join(', ')+' and '+where.at(-1):where[0])+". I've highlighted it in the skills finder.",'show_skill',{skill:sk})}
+    if(/\b(ai|llm|llms|machine learning|ml|agents?|gpt)\b/.test(q))
+      return R("Lak's main AI work is **Teddy**, a voice assistant built on the Claude API with wake-word detection and real automations, plus **NewsLense**, which uses text analysis to compare how outlets frame the same story. This chat is a small AI project too.",'show_skill',{skill:'LLM API integration'});
+    if(/(project|built|build|made|portfolio|\bwork\b)/.test(q))
+      return R("The headline projects are **Teddy** (AI voice assistant), **NewsLense** (news framing analysis) and **Sound Memory** (Pico game taken online). Below those: a cafe simulation game, a Java event manager, a Bash task manager and some Python and Pico utilities.",'go_to_section',{id:'work'});
+    if(/(skill|language|tech|stack|tools?\b|know)/.test(q))
+      return R("Languages: **Python, JavaScript, Java, C#, MicroPython and Bash**. Also LLM API integration, voice interfaces, data structures and algorithms, testing, Firebase, Raspberry Pi Pico, CAD, plus video and social media work. Click any skill to see where it's been used.",'go_to_section',{id:'skills'});
+    if(/\b(thanks|thank|cheers|ta)\b/.test(q))return R("Any time. If you'd like to talk to Lak directly, the email is "+MAILB+".");
+    if(/\b(hi|hello|hey|hiya|yo|sup)\b/.test(q))return R("Hello! Ask me about Lak's projects, skills or experience, and I'll take you to the right part of the page.");
+    if(/(who|about|introduce|summary|tell me)/.test(q))
+      return R("**Laksshita (Lak) Baliean** is a Computer Science student at the University of Dundee who builds AI that listens, games that light up and tools that read between the lines. Right now that's Teddy, a Claude-powered voice assistant, and NewsLense, a news framing tool.");
+    return R("I only know about Lak's work, so that one's beyond me. Try asking about a project, a skill like Python or Java, Lak's experience, or how to get in touch.");
+  };
+
+  /* ---------- talking to the Worker ---------- */
+  const callLive=async(onText,onAct)=>{
+    const r=await fetch(TEDDY_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:hist.slice(-12)})});
+    if(!r.ok){let m='';try{m=(await r.json()).error}catch(e){}const err=new Error(m||'HTTP '+r.status);err.status=r.status;throw err}
+    const rd=r.body.getReader(),dec=new TextDecoder();let buf='';
+    for(;;){const {value,done}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});let i;
+      while((i=buf.indexOf('\n'))>=0){const line=buf.slice(0,i).trim();buf=buf.slice(i+1);if(!line)continue;let ev;try{ev=JSON.parse(line)}catch(e){continue}
+        if(ev.t==='text')onText(ev.v);else if(ev.t==='action')onAct(ev.name,ev.input);
+        else if(ev.t==='usage')tr('perf',ev.model+' · '+ev.input_tokens+' in / '+ev.output_tokens+' out tokens');
+        else if(ev.t==='error')throw new Error(ev.v)}}};
+  const typeOut=async(text,onText)=>{if(reduce){onText(text);return}
+    for(const w of text.split(/(\s+)/)){onText(w);if(w.trim())await new Promise(r=>setTimeout(r,16+Math.random()*30))}};
+
+  const send=async raw=>{const text=(raw||'').trim().slice(0,500);if(!text||sending)return;openChat();sending=true;sendBtn.disabled=true;inp.value='';
+    addMe(text);hist.push({role:'user',content:text});
+    const b=addBot();talk(true);const t0=performance.now();let out='',first=0;const acts=[];
+    const onText=v=>{if(!first){first=performance.now()-t0;tr('perf','first token after '+Math.round(first)+' ms')}out+=v;b.set(out)};
+    let usedLive=false;
+    if(live){tr('req','POST /chat · '+Math.min(hist.length,12)+' messages · Claude via Worker');
+      try{await callLive(onText,(n,a)=>acts.push([n,a]));usedLive=true}
+      catch(e){tr('err',e.message);
+        if(e.status===429){out=out||"You're asking faster than I can think. Give it a minute and try again.";b.set(out);usedLive=true}
+        else if(out)usedLive=true;
+        else{live=false;tr('info','falling back to the offline brain for this session')}}}
+    if(!usedLive){if(!TEDDY_API)tr('req','offline brain · keyword match (no Worker URL set)');
+      const r=brain(text);await typeOut(r.text,onText);if(r.acts[0])acts.push([r.acts[0],r.acts[1]||{}])}
+    if(!out&&acts.length){out='On it.';b.set(out)}
+    b.done();talk(false);if(out)hist.push({role:'assistant',content:out});
+    tr('perf','done in '+((performance.now()-t0)/1000).toFixed(2)+' s');
+    acts.forEach(([n,a],k)=>setTimeout(()=>act(n,a||{}),300+k*350));
+    sending=false;sendBtn.disabled=false;setChips(CH2);if(innerWidth>640)inp.focus()};
+
+  /* ---------- open, close, shortcuts ---------- */
+  const isOpen=()=>!chat.hidden;
+  function openChat(){if(isOpen())return;chat.hidden=false;launch.setAttribute('aria-expanded','true');launch.classList.add('hide');
+    requestAnimationFrame(()=>requestAnimationFrame(()=>chat.classList.add('in')));say.textContent='"Say hi in the chat!"';
+    if(!greeted){greeted=true;
+      tr('info','mode: '+(TEDDY_API?'live, Claude API through a Cloudflare Worker':'offline keyword brain (set TEDDY_API for Claude)'));
+      tr('info','tools: go_to_section, show_skill, start_game, open_contact');
+      const b=addBot();let s0='';talk(true);
+      typeOut("Hi, I'm Teddy, the web version of Lak's desktop assistant. Ask me anything about Lak's projects, skills or experience, and I'll answer and take you to the right part of the page.",s=>{s0+=s;b.set(s0)}).then(()=>{b.done();talk(false)});
+      setChips(CH1)}
+    setTimeout(()=>inp.focus(),80)}
+  function closeChat(){if(!isOpen())return;chat.classList.remove('in');launch.setAttribute('aria-expanded','false');launch.classList.remove('hide');
+    setTimeout(()=>{chat.hidden=true},reduce?0:220)}
+  launch.addEventListener('click',openChat);
+  tart.addEventListener('click',openChat);
+  document.querySelectorAll('[data-teddy]').forEach(b=>b.addEventListener('click',openChat));
+  $('tc-close').addEventListener('click',()=>{closeChat();launch.focus()});
+  dbg.addEventListener('click',()=>{const on=trace.hidden;trace.hidden=!on;dbg.setAttribute('aria-pressed',on)});
+  form.addEventListener('submit',e=>{e.preventDefault();send(inp.value)});
+  addEventListener('keydown',e=>{
+    if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();isOpen()?closeChat():openChat()}
+    else if(e.key==='Escape'&&isOpen()){closeChat();launch.focus()}});
 }
 </script>
 </body>
